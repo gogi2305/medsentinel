@@ -279,27 +279,11 @@ dispatch:
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-### Where to talk about it / Где рассказать
-
-- **Habr / VC.ru** — не статья про код, а история: «Женщина умерла из-за непереданного заключения. Я написал систему, чтобы это не повторилось».
-- **Reddit** — r/medicine, r/healthIT, r/opensource
-- **Telegram** — чаты разработчиков медицинского ПО, сообщества врачей-инноваторов
-- **Product Hunt** — для англоязычной аудитории
-- **Twitter/X** — #healthtech, #opensource, #patientsafety
-
----
 
 ## License / Лицензия
 
 Apache 2.0 — use, modify, distribute freely / используйте, модифицируйте, распространяйте свободно.
 
----
-
-## GitHub Topics
-
-`patient-safety` · `clinical-decision-support` · `early-warning-system` · `medical-ai` · `open-source-healthcare` · `healthtech` · `llm` · `ollama` · `ehr-integration` · `fhir` · `emergency-medicine` · `ambulance` · `stroke` · `sepsis`
-
----
 
 *Inspired by real events. Built with the belief that technology should protect people.*
 

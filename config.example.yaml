@@ -1,0 +1,73 @@
+# MedSentinel — пример конфигурации
+# Скопируйте в config.yaml и настройте под свою инфраструктуру
+
+llm:
+  # --- Вариант 1: Локальная модель через Ollama (рекомендуется) ---
+  provider: ollama
+  model: llama3.1:8b          # или: mistral, gemma2, deepseek-coder-v2, qwen2
+  endpoint: http://localhost:11434
+  temperature: 0.1             # низкая = стабильные решения
+  max_tokens: 2048
+
+  # --- Вариант 2: Облачный API через прокси (данные обезличиваются) ---
+  # provider: api_proxy
+  # model: deepseek-chat
+  # endpoint: https://api.deepseek.com/v1
+  # api_key: ${MEDSENTINEL_API_KEY}    # из переменной окружения
+  # anonymize: true                     # ОБЯЗАТЕЛЬНО для облака
+
+connector:
+  # --- Демо (для тестирования) ---
+  type: csv_demo
+  path: ./demo_data/
+
+  # --- FHIR (для реальной МИС) ---
+  # type: fhir
+  # endpoint: https://fhir.hospital.ru/api
+  # auth_token: ${FHIR_TOKEN}
+
+notifier:
+  # --- Лог в файл (для тестирования) ---
+  type: log
+  log_path: ./alerts.log
+
+  # --- Email ---
+  # type: email
+  # smtp_host: smtp.hospital.ru
+  # smtp_port: 587
+  # recipients:
+  #   - doctor@hospital.ru
+  #   - head_doctor@hospital.ru
+
+  # --- Webhook (для интеграции с МИС) ---
+  # type: webhook
+  # webhook_url: https://mis.hospital.ru/api/medsentinel/alerts
+
+alert:
+  severity_threshold: critical    # critical / high / medium
+  require_acknowledgment: true    # врач должен подтвердить прочтение
+  log_path: ./alerts.log          # журнал всех алертов (всегда пишется)
+
+# --- Диспетчер маршрутизации (автоотправка дежурному специалисту) ---
+# При критическом алерте система АВТОМАТИЧЕСКИ отправляет данные
+# дежурному врачу по профилю. Это позволяет решить КУДА ЕХАТЬ ещё в пути.
+dispatch:
+  enabled: true
+  specialists:
+    - name: "Дежурный невролог"
+      specialty: невролог
+      facility: "Сосудистый центр БСМП"
+      contact: "https://mis.bsmp.local/api/alerts"
+      contact_type: webhook      # webhook / email / sms
+
+    - name: "Дежурный кардиолог"
+      specialty: кардиолог
+      facility: "Кардиоцентр ОКБ"
+      contact: "cardio_duty@okb.local"
+      contact_type: email
+
+    - name: "Дежурный реаниматолог"
+      specialty: реаниматолог
+      facility: "БСМП, реанимация"
+      contact: "+79001234567"
+      contact_type: sms
